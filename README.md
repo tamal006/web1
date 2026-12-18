@@ -1,2 +1,103 @@
-# web1
-help to become web developer
+
+-- ============================================
+-- DBMS PRACTICAL QUESTIONS FOR B.TECH CSE
+-- ============================================
+
+-- 1. CREATE DATABASE
+CREATE DATABASE DBMS_Practical;
+
+USE DBMS_Practical;
+
+
+-- 2. CREATE STUDENT TABLE
+CREATE TABLE STUDENT (
+    Roll_No INT PRIMARY KEY,
+    Name VARCHAR(50),
+    Department VARCHAR(20),
+    Marks INT
+);
+
+
+-- 3. INSERT FIVE RECORDS
+INSERT INTO STUDENT (Roll_No, Name, Department, Marks)
+VALUES
+(101, 'Amit', 'CSE', 85),
+(102, 'Sumit', 'ECE', 75),
+(103, 'Ravi', 'CSE', 92),
+(104, 'Anita', 'IT', 88),
+(105, 'Rahul', 'CSE', 70);
+
+
+-- 4. DISPLAY ALL STUDENT RECORDS
+SELECT * FROM STUDENT;
+
+
+-- 5. DISPLAY STUDENTS BELONGING TO CSE
+SELECT * FROM STUDENT
+WHERE Department = 'CSE';
+
+
+-- 6. DISPLAY STUDENTS WHO OBTAINED MARKS GREATER THAN 80
+SELECT * FROM STUDENT
+WHERE Marks > 80;
+
+
+-- 7. FIND THE MAXIMUM MARKS
+SELECT MAX(Marks) AS Maximum_Marks
+FROM STUDENT;
+
+
+-- 8. FIND THE MINIMUM MARKS
+SELECT MIN(Marks) AS Minimum_Marks
+FROM STUDENT;
+
+
+-- 9. CALCULATE THE AVERAGE MARKS
+SELECT AVG(Marks) AS Average_Marks
+FROM STUDENT;
+
+
+-- 10. COUNT THE TOTAL NUMBER OF STUDENTS
+SELECT COUNT(*) AS Total_Students
+FROM STUDENT;
+
+
+-- 11. DISPLAY STUDENTS IN DESCENDING ORDER OF MARKS
+SELECT * FROM STUDENT
+ORDER BY Marks DESC;
+
+
+-- 12. DISPLAY STUDENTS WHOSE NAMES START WITH 'A'
+SELECT * FROM STUDENT
+WHERE Name LIKE 'A%';
+
+
+-- 13. UPDATE THE MARKS OF A PARTICULAR STUDENT
+UPDATE STUDENT
+SET Marks = 95
+WHERE Roll_No = 101;
+
+
+-- 14. DELETE A PARTICULAR STUDENT RECORD
+DELETE FROM STUDENT
+WHERE Roll_No = 105;
+
+
+-- 15. DISPLAY THE SECOND-HIGHEST MARKS
+SELECT MAX(Marks) AS Second_Highest_Marks
+FROM STUDENT
+WHERE Marks < (
+    SELECT MAX(Marks)
+    FROM STUDENT
+);
+
+
+-- 16. FIND THE NUMBER OF STUDENTS IN EACH DEPARTMENT
+SELECT Department, COUNT(*) AS Total_Students
+FROM STUDENT
+GROUP BY Department;
+
+
+-- ============================================
+-- END OF DBMS PRACTICAL
+-- ============================================
